@@ -82,19 +82,31 @@ function Home() {
                 titulo={tituloSeccion}
                 productos={productosPaginados}
             />
-            <Pagination className="justify-content-center mt-4">
-                {[...Array(totalPaginas)].map((_, index) => (
-                    <Pagination.Item
-                        key={index}
-                        active={paginaActual === index + 1}
-                        onClick={() =>
-                            setPaginaActual(index + 1)
-                        }
+            <div className="container mt-4">
+                <div className="d-flex justify-content-center align-items-center gap-3">
+
+                    <button
+                        className="btn btn-outline-dark"
+                        disabled={paginaActual === 1}
+                        onClick={() => setPaginaActual(paginaActual - 1)}
                     >
-                        {index + 1}
-                    </Pagination.Item>
-                ))}
-            </Pagination>
+                        Anterior
+                    </button>
+
+                    <span className="fw-bold">
+            Página {paginaActual} de {totalPaginas}
+        </span>
+
+                    <button
+                        className="btn btn-outline-dark"
+                        disabled={paginaActual === totalPaginas}
+                        onClick={() => setPaginaActual(paginaActual + 1)}
+                    >
+                        Siguiente
+                    </button>
+
+                </div>
+            </div>
         </>
     );
 }
