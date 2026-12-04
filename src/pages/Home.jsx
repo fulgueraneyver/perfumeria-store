@@ -3,6 +3,7 @@ import Header from "../components/Header";
 import HeroBanner from "../components/HeroBanner";
 import Categories from "../components/Categories";
 import ProductSection from "../components/ProductSection";
+import Pagination from "react-bootstrap/Pagination";
 import {perfumes} from "../data/perfumes";
 import {db} from "../firebase";
 import {
@@ -14,12 +15,17 @@ function Home() {
     const [productos, setProductos] =
         useState([]);
     const [categoriaSeleccionada, setCategoriaSeleccionada] = useState("");
+    const [paginaActual, setPaginaActual] = useState(1);
 
+    const productosPorPagina = 10;
     useEffect(() => {
 
         cargarProductos();
 
     }, []);
+    useEffect(() => {
+        setPaginaActual(1);
+    }, [categoriaSeleccionada]);
 
     const cargarProductos = async () => {
 
@@ -46,6 +52,21 @@ function Home() {
             ? "Todos los Productos"
             : categoriaSeleccionada;
 
+    const indiceUltimoProducto =
+        paginaActual * productosPorPagina;
+
+    const indicePrimerProducto =
+        indiceUltimoProducto - productosPorPagina;
+
+    const productosPaginados =
+        productosFiltrados.slice(
+            indicePrimerProducto,
+            indiceUltimoProducto
+        );
+    const totalPaginas = Math.ceil(
+        productosFiltrados.length /
+        productosPorPagina
+    );
     return (
         <>
             <Header/>
@@ -59,8 +80,21 @@ function Home() {
 
             <ProductSection
                 titulo={tituloSeccion}
-                productos={productosFiltrados}
+                productos={productosPaginados}
             />
+            <Pagination className="justify-content-center mt-4">
+                {[...Array(totalPaginas)].map((_, index) => (
+                    <Pagination.Item
+                        key={index}
+                        active={paginaActual === index + 1}
+                        onClick={() =>
+                            setPaginaActual(index + 1)
+                        }
+                    >
+                        {index + 1}
+                    </Pagination.Item>
+                ))}
+            </Pagination>
         </>
     );
 }
